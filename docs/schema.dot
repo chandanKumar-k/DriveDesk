@@ -1,0 +1,30 @@
+digraph DriveDesk {
+ graph [rankdir=LR, bgcolor="#faf9f5", nodesep=.28, ranksep=.72, pad=.36, fontname="Arial", labelloc=t, labeljust=l, fontcolor="#1d2925", fontsize=19, label="DriveDesk   /   PostgreSQL relationships\l\n"]
+ node [shape=Mrecord, fontname="Arial", fontsize=12, color="#ccd5d0", penwidth=1.1, style=filled, fillcolor=white, fontcolor="#1c2724", margin="0.18,0.12"]
+ edge [color="#548079", penwidth=1.3, arrowsize=.76, arrowhead=crow]
+ users [label="{users|PK  id   ·   UK  email\lname   ·   officer\lpassword_hash\l}",fillcolor="#dcece6"]
+ login_failures [label="{login_failures|PK  id\lip   ·   email   ·   at\l}"]
+ login_sessions [label="{login_sessions|PK  id   ·   FK  user_id\lexpires\l}"]
+ notifications [label="{notifications|PK  id   ·   FK  user_id\lmessage   ·   seen   ·   at\l}"]
+ audit_logs [label="{audit_logs|PK  id   ·   FK  officer_id\laction   ·   at\l}"]
+ students [label="{students|PK / FK  id\luniversity   ·   degree\lbranch   ·   cgpa   ·   grad_year\lbacklogs   ·   verified\l}",fillcolor="#dcece6"]
+ resumes [label="{resumes|PK / FK  student_id\lpdf   ·   uploaded_at\l}"]
+ student_skills [label="{student_skills|PK  (student_id, name)\lFK  student_id\l}"]
+ saved_drives [label="{saved_drives|PK  (student_id, drive_id)\lFK  student_id   ·   FK  drive_id\l}"]
+ companies [label="{companies|PK  id   ·   UK  name\lsector\l}",fillcolor="#dcece6"]
+ drives [label="{drives|PK  id   ·   FK  company_id\ltitle   ·   description\llocation   ·   package\ldeadline\l}",fillcolor="#dcece6"]
+ eligibility_rules [label="{eligibility_rules|PK / FK  drive_id\lmin_cgpa   ·   max_backlogs\lgrad_year\l}"]
+ eligible_branches [label="{eligible_branches|PK  (drive_id, branch)\lFK  drive_id\l}"]
+ applications [label="{applications|PK  id\lFK  student_id   ·   FK  drive_id\lUK  (student_id, drive_id)\lstatus   ·   applied_at\lpublished_at\l}", fillcolor="#ffe1cf",color="#f06935"]
+ application_history [label="{application_history|PK  id   ·   FK  application_id\lstatus   ·   at\l}"]
+ interviews [label="{interviews|PK  id   ·   FK  application_id\lUK  (application_id, round)\lstarts   ·   venue\l}"]
+ {rank=same; login_failures; users; companies}
+ users -> {login_sessions notifications audit_logs}
+ users -> students [arrowhead=tee]
+ students -> resumes [arrowhead=tee]
+ students -> {student_skills saved_drives applications}
+ companies -> drives
+ drives -> {saved_drives applications eligible_branches}
+ drives -> eligibility_rules [arrowhead=tee]
+ applications -> {application_history interviews}
+}

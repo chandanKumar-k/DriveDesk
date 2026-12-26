@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="1100" height="620" role="img" aria-labelledby="title desc">
+<title id="title">DriveDesk application architecture</title>
+<desc id="desc">The React single-page app uses HTTP at the same origin as FastAPI. User identity and permissions are checked before business rules run. SQLAlchemy transactions write to PostgreSQL. Alembic and a local seed script prepare the database.</desc>
+<defs>
+<style>text{font-family:Inter,Arial,sans-serif;fill:#1f2926}.title{font-size:34px;font-weight:bold;letter-spacing:-1.2px}.tag{fill:#b33c14;font-size:14px;font-weight:bold;letter-spacing:1.8px}.h{font-size:22px;font-weight:bold}.p{font-size:17px;fill:#51615d}.panel{fill:white;stroke:#d7dcd8;stroke-width:1.5}.line{fill:none;stroke:#317563;stroke-width:2.5;marker-end:url(#arrow)}</style>
+<marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#317563"/></marker>
+</defs>
+<rect width="1100" height="620" rx="24" fill="#faf9f5"/>
+<text x="44" y="58" class="title">DriveDesk</text><text x="1045" y="55" class="tag" text-anchor="end">LOCAL ARCHITECTURE</text>
+<rect x="44" y="100" width="292" height="210" class="panel" rx="15"/>
+<text x="68" y="135" class="tag">BROWSER</text>
+<text x="68" y="173" class="h">React + TypeScript</text>
+<text x="68" y="209" class="p">Student and officer views</text><text x="68" y="236" class="p">Router · Tailwind · Recharts</text><text x="68" y="275" class="p">Vite builds the static files.</text>
+<path d="M338 205H493" class="line" marker-start="url(#arrow)"/>
+<text x="416" y="181" class="p" text-anchor="middle">/api · JSON</text><text x="416" y="235" class="p" text-anchor="middle">Session cookie</text>
+<rect x="496" y="100" width="560" height="210" rx="15" fill="#ffeadf" stroke="#ebbca8"/>
+<text x="520" y="135" class="tag">FASTAPI   /   127.0.0.1</text>
+<text x="520" y="173" class="h">Request checks and business rules</text>
+<text x="520" y="209" class="p">Validate fields, session, role and record ownership.</text>
+<text x="520" y="236" class="p">Evaluate eligibility and enforce stage transitions.</text>
+<text x="520" y="275" class="p">Return scoped records, a private PDF or an officer CSV.</text>
+<path d="M619 313V406" class="line" marker-start="url(#arrow)"/>
+<text x="643" y="355" class="p">SQLAlchemy · psycopg</text>
+<text x="643" y="380" class="p">One transaction per write</text>
+<rect x="44" y="409" width="292" height="169" class="panel" rx="15"/>
+<text x="68" y="443" class="tag">LOCAL SETUP</text>
+<text x="68" y="480" class="h">Python launcher</text>
+<text x="68" y="515" class="p">Alembic migrations</text><text x="68" y="542" class="p">Optional fictional seed</text>
+<path d="M337 494H493" class="line"/>
+<text x="415" y="473" class="p" text-anchor="middle">Initialize</text>
+<rect x="496" y="409" width="560" height="169" rx="15" fill="#dfefe8" stroke="#b1d7c6"/>
+<text x="520" y="443" class="tag">STORAGE</text>
+<text x="520" y="480" class="h">PostgreSQL</text>
+<text x="520" y="515" class="p">Profiles, drives, rules, applications and histories</text>
+<text x="520" y="542" class="p">Sessions, PDFs, interviews, notifications and audit events</text>
+</svg>
