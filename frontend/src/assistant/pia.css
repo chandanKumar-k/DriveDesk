@@ -1,0 +1,383 @@
+.account-shortcut {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+  padding: 5px;
+  border-radius: 12px;
+}
+.account-shortcut:hover,
+.profile-shortcut:hover {
+  background: var(--soft);
+}
+.top .avatar:hover,
+.account-shortcut:hover .avatar {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.identity,
+.profile-shortcut,
+.identity-email {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  overflow-wrap: anywhere;
+}
+.identity {
+  padding: 20px;
+  background: var(--soft);
+  border-radius: 14px;
+  gap: 16px;
+}
+.identity .avatar {
+  height: 62px;
+  width: 62px;
+  font-size: 1.35rem;
+  background: var(--ink);
+  color: var(--inverse);
+}
+.identity .line {
+  gap: 5px;
+  margin-top: 3px;
+}
+.identity svg {
+  color: var(--accent);
+}
+.profile-shortcut,
+.identity-email {
+  padding: 15px 3px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+a.profile-shortcut:hover {
+  color: var(--accent);
+}
+.pia-launch,
+.pia-stamp {
+  --pia-base: #202724;
+  background: var(--pia-base);
+  color: #fff9f4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pia-launch {
+  position: fixed;
+  bottom: 24px;
+  right: 26px;
+  z-index: 4;
+  gap: 9px;
+  border: 1px solid #ffffff40;
+  border-radius: 40px;
+  font-size: 0.96rem;
+  font-weight: 630;
+  letter-spacing: -0.012em;
+  padding: 10px 19px 10px 13px;
+  box-shadow:
+    0 6px 23px #1229212b,
+    0 2px 6px #15272115;
+}
+.pia-launch:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 28px #212d2638;
+}
+.pia-launch[aria-expanded="true"],
+.opened .pia-launch {
+  visibility: hidden;
+}
+.pia-launch .pia-badge {
+  height: 31px;
+  width: 31px;
+}
+.pia-stamp {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+}
+.pia-stamp .pia-badge {
+  width: 29px;
+  height: 29px;
+}
+dialog.pia {
+  inset: auto 24px 24px auto;
+  margin: 0;
+  position: fixed;
+  width: 408px;
+  max-width: calc(100vw - 32px);
+  max-height: none;
+  height: min(626px, calc(100dvh - 48px));
+  background: var(--card);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 23px;
+  box-shadow:
+    0 18px 85px #0e241e2e,
+    0 4px 16px #0e241e10;
+}
+dialog.pia::backdrop {
+  background: #10211b15;
+  backdrop-filter: none;
+}
+.pia[open] {
+  animation: pia-enter 0.18s ease-out;
+}
+@keyframes pia-enter {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+.pia-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.pia-head {
+  padding: 16px 16px 15px 20px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pia-head h2 {
+  font-size: 1.18rem;
+}
+.pia-head small,
+.pia-bottom small {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.pia-head button.icon {
+  width: 31px;
+  height: 34px;
+}
+.pia-head .icon svg {
+  width: 18px;
+}
+.pia-body {
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+  padding: 19px 20px;
+  min-height: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.925rem;
+}
+.pia-welcome > svg,
+.pia-starter > svg:first-child,
+.pia-by svg {
+  color: var(--accent);
+}
+.pia-welcome {
+  padding: 6px 1px 0;
+}
+.pia-welcome h2 {
+  margin-top: 10px;
+  font-size: 1.48rem;
+}
+.pia-welcome > p {
+  color: var(--muted);
+  margin: 7px 0 18px;
+  line-height: 1.45;
+}
+.pia-starter,
+.pia-link,
+.pia-by,
+.pia-bottom small,
+.pia-options button,
+.pia-check {
+  display: flex;
+  align-items: center;
+}
+.pia-starter {
+  gap: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  margin-bottom: 7px;
+  width: 100%;
+  padding: 11px 12px;
+  font-weight: 550;
+  text-align: left;
+  min-height: 44px;
+}
+.pia-starter svg:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+.pia-starter:hover,
+.pia-options button:hover,
+.pia-follow button:hover {
+  background: var(--soft);
+  border-color: var(--muted);
+}
+.pia-link,
+.pia-options .pia-more {
+  font-size: 0.84rem;
+  color: var(--accent);
+  font-weight: 640;
+  gap: 6px;
+  margin-top: 13px;
+}
+.pia-turn + .pia-turn {
+  margin-top: 22px;
+}
+.pia-question {
+  padding: 9px 14px;
+  border-radius: 16px 16px 3px 16px;
+  background: var(--soft);
+  margin: 0 0 16px auto;
+  max-width: 86%;
+  width: fit-content;
+}
+.pia-by {
+  font-size: 0.82rem;
+  font-weight: 670;
+  gap: 5px;
+  margin: 4px 0;
+}
+.pia-answer > p,
+.pia-review strong,
+.pia-question {
+  white-space: pre-wrap;
+  line-height: 1.55;
+}
+.pia-options {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+  margin: 12px 0 4px;
+}
+.pia-options button {
+  gap: 7px;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  padding: 11px 12px;
+}
+.pia-options button + button {
+  border-top: 1px solid var(--line);
+}
+.pia-options b,
+.pia-options small {
+  display: block;
+}
+.pia-options b {
+  font-weight: 610;
+  font-size: 0.9rem;
+}
+.pia-options small {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-top: 2px;
+}
+.pia-options .pia-more {
+  margin: 0;
+}
+.pia-follow {
+  display: flex;
+  align-items: start;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.pia-follow button {
+  padding: 6px 11px;
+  color: var(--accent);
+  font-weight: 540;
+  border-radius: 17px;
+  border: 1px solid var(--line);
+  font-size: 0.84rem;
+  text-align: left;
+}
+.pia-review {
+  display: grid;
+  gap: 12px;
+  background: var(--soft);
+  padding: 14px;
+  border-radius: 13px;
+  margin-top: 12px;
+}
+.pia-review strong {
+  font-weight: 570;
+}
+.pia-check {
+  gap: 8px;
+}
+.pia-check input:not([hidden]) {
+  width: 17px;
+  min-height: 17px;
+  margin: 0;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+.pia-bottom {
+  padding: 8px 16px 13px;
+}
+.pia-input {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 15px;
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  padding: 9px;
+}
+.pia-input:focus-within {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 2px var(--highlight);
+}
+.pia-input textarea {
+  resize: none;
+  min-height: 44px;
+  font-size: 0.94rem;
+  border: 0;
+  outline: 0;
+  padding: 3px 5px;
+}
+.pia-input button {
+  background: #c54012;
+  color: white;
+  width: 35px;
+  height: 35px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.pia-bottom small {
+  justify-content: center;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 0.745rem;
+}
+.shell:has(.pia-launch) .content {
+  padding-bottom: 100px;
+}
+@media (max-width: 680px) {
+  .pia-launch {
+    bottom: 18px;
+    right: 16px;
+    padding: 11px;
+  }
+  .pia-launch span {
+    display: none;
+  }
+  dialog.pia {
+    inset: auto 0 0 0;
+    width: 100%;
+    max-width: none;
+    border-radius: 22px 22px 0 0;
+    height: min(700px, 96dvh);
+  }
+  .pia-bottom {
+    padding-bottom: max(env(safe-area-inset-bottom), 14px);
+  }
+  .pia-input textarea {
+    font-size: 16px;
+  }
+  .pia-body {
+    padding: 15px 17px;
+  }
+}
